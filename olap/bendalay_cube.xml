@@ -1,0 +1,84 @@
+<Schema name="Bendalay">
+  <Cube name="CuboBendalay" visible="true" cache="true" enabled="true">
+    <Table name="ventas" schema="public">
+    </Table>
+    <Dimension type="TimeDimension" visible="true" foreignKey="tiempo" highCardinality="false" name="DimensionTiempo">
+      <Hierarchy name="Tiempo" visible="true" hasAll="true" primaryKey="id">
+        <Table name="tiempo" schema="public">
+        </Table>
+        <Level name="Ano" visible="true" table="tiempo" column="ano" type="Integer" internalType="int" uniqueMembers="false" levelType="TimeYears" hideMemberIf="Never">
+        </Level>
+        <Level name="Mes" visible="true" table="tiempo" column="mes" nameColumn="text_mes" type="Integer" internalType="int" uniqueMembers="false" levelType="TimeMonths" hideMemberIf="Never">
+        </Level>
+        <Level name="Dia" visible="true" table="tiempo" column="dia" type="Integer" internalType="int" uniqueMembers="false" levelType="TimeDays" hideMemberIf="Never">
+        </Level>
+      </Hierarchy>
+    </Dimension>
+    <Dimension type="StandardDimension" visible="true" foreignKey="localizacion" highCardinality="false" name="DimensionGeografica">
+      <Hierarchy name="Geografica" visible="true" hasAll="true" primaryKey="id">
+        <Table name="localizacion" schema="public">
+        </Table>
+        <Level name="CodigoPais" visible="true" table="localizacion" column="codigo_pais" type="String" internalType="String" uniqueMembers="false" levelType="Regular" hideMemberIf="Never">
+        </Level>
+        <Level name="GrupoIngresos" visible="true" table="localizacion" column="grupo_ingresos" type="String" internalType="String" uniqueMembers="false" levelType="Regular" hideMemberIf="Never">
+        </Level>
+        <Level name="PaisDestino" visible="true" table="localizacion" column="pais_destino" type="String" internalType="String" uniqueMembers="false" levelType="Regular" hideMemberIf="Never">
+        </Level>
+        <Level name="Region" visible="true" table="localizacion" column="region" type="String" internalType="String" uniqueMembers="false" levelType="Regular" hideMemberIf="Never">
+        </Level>
+      </Hierarchy>
+    </Dimension>
+    <Dimension type="StandardDimension" visible="true" foreignKey="pedido" highCardinality="false" name="DimensionPedido">
+      <Hierarchy name="Pedido" visible="true" hasAll="true" primaryKey="id">
+        <Table name="pedido" schema="public">
+        </Table>
+        <Level name="MetodoVenta" visible="true" table="pedido" column="metodo_venta" type="String" internalType="String" uniqueMembers="false" levelType="Regular" hideMemberIf="Never">
+        </Level>
+      </Hierarchy>
+    </Dimension>
+    <Dimension type="StandardDimension" visible="true" foreignKey="cliente" highCardinality="false" name="DimensionCliente">
+      <Hierarchy name="Cliente" visible="true" hasAll="true" primaryKey="id">
+        <Table name="cliente" schema="public">
+        </Table>
+        <Level name="Edad" visible="true" table="cliente" column="edad" type="Integer" internalType="int" uniqueMembers="false" levelType="Regular" hideMemberIf="Never">
+        </Level>
+        <Level name="Genero" visible="true" table="cliente" column="genero" type="String" internalType="String" uniqueMembers="false" levelType="Regular" hideMemberIf="Never">
+        </Level>
+      </Hierarchy>
+    </Dimension>
+    <Dimension type="StandardDimension" visible="true" foreignKey="producto" highCardinality="false" name="DimensionProducto">
+      <Hierarchy name="Producto" visible="true" hasAll="true" primaryKey="id">
+        <Table name="producto" schema="public">
+        </Table>
+        <Level name="Categoria" visible="true" table="producto" column="categoria" type="String" internalType="String" uniqueMembers="false" levelType="Regular" hideMemberIf="Never">
+        </Level>
+        <Level name="Nombre" visible="true" table="producto" column="nombre" type="String" internalType="String" uniqueMembers="false" levelType="Regular" hideMemberIf="Never">
+        </Level>
+      </Hierarchy>
+    </Dimension>
+    <Dimension type="StandardDimension" visible="true" foreignKey="promocion" highCardinality="false" name="DimensionPromocion">
+      <Hierarchy name="Promocion" visible="true" hasAll="true" primaryKey="id">
+        <Table name="promocion" schema="public">
+        </Table>
+        <Level name="Codigo" visible="true" table="promocion" column="codigo" type="String" internalType="String" uniqueMembers="false" levelType="Regular" hideMemberIf="Never">
+        </Level>
+        <Level name="FuenteReferencia" visible="true" table="promocion" column="fuente_referencia" type="String" internalType="String" uniqueMembers="false" levelType="Regular" hideMemberIf="Never">
+        </Level>
+        <Level name="codigo_num" visible="true" table="promocion" column="codigo_num" type="Integer" internalType="int" uniqueMembers="false" levelType="Regular" hideMemberIf="Never">
+        </Level>
+      </Hierarchy>
+    </Dimension>
+    <Dimension type="StandardDimension" visible="true" foreignKey="proveedor" highCardinality="false" name="DimensionProveedor">
+      <Hierarchy name="Proveedor" visible="true" hasAll="true" primaryKey="id">
+        <Table name="proveedor" schema="public">
+        </Table>
+        <Level name="Nombre" visible="true" table="proveedor" column="nombre" type="String" internalType="String" uniqueMembers="false" levelType="Regular" hideMemberIf="Never">
+        </Level>
+      </Hierarchy>
+    </Dimension>
+    <Measure name="Cantidad" column="cantidad" datatype="Integer" aggregator="distinct-count" visible="true">
+    </Measure>
+    <Measure name="PrecioUnidad" column="precio_unidad" datatype="Numeric" aggregator="distinct-count" visible="true">
+    </Measure>
+  </Cube>
+</Schema>

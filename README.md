@@ -31,7 +31,7 @@ The data warehouse follows a dimensional star schema consisting of a central sal
 The relational schema is implemented in PostgreSQL.
 
 <p align="center">
-  <img src="images/star_schema.webp" width="800" alt="Data Warehouse Star Schema">
+  <img src="images/star_schema.png" width="800" alt="Data Warehouse Star Schema">
 </p>
 
 ## ETL Pipeline
@@ -50,7 +50,7 @@ The ETL pipelines were developed using Pentaho Data Integration (Kettle) and cov
 The dimension transformation processes the source data and populates the seven dimension tables through independent transformation branches.
 
 <p align="center">
-  <img src="images/dimensions_etl.webp" width="900" alt="Pentaho Dimension Loading Pipeline">
+  <img src="images/dimensions_etl.png" width="900" alt="Pentaho Dimension Loading Pipeline">
 </p>
 
 ### Fact Table Loading
